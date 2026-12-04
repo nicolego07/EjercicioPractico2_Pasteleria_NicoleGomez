@@ -11,11 +11,6 @@ registro con activación por correo, carrito, pedidos y administración.
 - Base de datos: MySQL `pasteleria_ventas`
 - Puerto: `8087`
 
-1. Ejecutar el script actualizado del profesor en MySQL. El script recrea la base de datos.
-2. Configurar `MAIL_USUARIO` y `MAIL_CLAVE` como variables de entorno para probar el envío de correo.
-3. Desde la carpeta del proyecto, ejecutar `.\mvnw.cmd spring-boot:run` en PowerShell.
-4. Abrir [Dulce Antojo](http://localhost:8087/).
-
 ## Cuentas de prueba
 
 | Usuario | Contraseña | Rol |
