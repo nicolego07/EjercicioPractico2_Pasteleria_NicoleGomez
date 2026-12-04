@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{general/fragmentos :: cabecera('Editar usuario | Dulce Antojo')}"></head>
+<body>
+<header th:replace="~{general/fragmentos :: encabezado}"></header>
+
+<main class="container py-4">
+    <h1 th:text="|Editar usuario: ${usuario.username}|"></h1>
+    <p class="alert alert-danger" th:if="${error}" th:text="${error}"></p>
+
+    <form th:action="@{/usuarios/editar/{id}(id=${usuario.idUsuario})}" method="post">
+        <label class="form-label" for="nombre">Nombre</label>
+        <input class="form-control mb-2" id="nombre" name="nombre"
+               th:value="${usuario.nombre}" maxlength="40" required>
+
+        <label class="form-label" for="apellidos">Apellidos</label>
+        <input class="form-control mb-2" id="apellidos" name="apellidos"
+               th:value="${usuario.apellidos}" maxlength="60" required>
+
+        <label class="form-label" for="correo">Correo</label>
+        <input class="form-control mb-3" id="correo" name="correo" type="email"
+               th:value="${usuario.correo}" maxlength="75" required>
+
+        <fieldset class="mb-3">
+            <legend class="h5">Roles</legend>
+            <label class="d-block" th:each="rol : ${roles}">
+                <input type="checkbox" name="roles" th:value="${rol.idRol}"
+                       th:checked="${#lists.contains(rolesActuales, rol.idRol)}">
+                <span th:text="${rol.nombre}"></span>
+            </label>
+        </fieldset>
+
+        <label class="d-block mb-3">
+            <input type="checkbox" name="activo" value="true" th:checked="${usuario.activo}">
+            Cuenta activa
+        </label>
+
+        <button class="btn btn-primary" type="submit">Guardar</button>
+        <a class="btn btn-outline-secondary" th:href="@{/usuarios/listado}">Cancelar</a>
+    </form>
+</main>
+
+<footer th:replace="~{general/fragmentos :: pie}"></footer>
+</body>
+</html>

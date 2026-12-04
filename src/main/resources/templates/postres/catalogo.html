@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{general/fragmentos :: cabecera('Catálogo| Dulce Antojo')}"></head>
+<body>
+    <header th:replace="~{general/fragmentos :: encabezado}"></header>
+
+    <main>
+        class="container py-4"  
+        <h1>Catálogo de postres</h1>
+
+        <p th:if="${#lists.isEmpty(postres)}">No hay postres disponibles.</p>
+
+        <table th:unless="${#lists.isEmpty(postres)}">
+            <thead>
+                <tr>
+                    <th scope="col">Postre</th>
+                    <th scope="col">Descripción</th>
+                    <th scope="col">Precio (₡)</th>
+                    <th scope="col">Existencias</th>
+                    <th scope="col" sec:authorize="hasRole('CLIENTE')">Carrito</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr th:each="postre : ${postres}">
+                    <td th:text="${postre.nombre}"></td>
+                    <td th:text="${postre.descripcion}"></td>
+                    <td th:text="${postre.precio}"></td>
+                    <td th:text="${postre.existencias}"></td>
+                    <td sec:authorize="hasRole('CLIENTE')">
+                        <form th:if="${postre.existencias > 0}"
+                              th:action="@{/carrito/agregar/{id}(id=${postre.idPostre})}"
+                              method="post">
+                            <button type="submit">Agregar al carrito</button>
+                        </form>
+                        <span th:if="${postre.existencias == 0}">Agotado</span>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </main>
+
+    <footer th:replace="~{general/fragmentos :: pie}"></footer>
+</body>
+</html>

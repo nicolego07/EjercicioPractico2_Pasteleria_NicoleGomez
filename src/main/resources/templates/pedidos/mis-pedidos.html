@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{general/fragmentos :: cabecera('Mis pedidos | Dulce Antojo')}"></head>
+<body>
+<header th:replace="~{general/fragmentos :: encabezado}"></header>
+
+<main>
+    <h1>Mis pedidos</h1>
+    <p th:if="${mensaje}" th:text="${mensaje}"></p>
+    <p th:if="${#lists.isEmpty(pedidos)}">Todavía no tenés pedidos.</p>
+
+    <ul>
+        <li th:each="fila : ${pedidos}">
+            <a th:href="@{/pedidos/mis-pedidos(ver=${fila.idPedido})}"
+               th:text="|Pedido #${fila.idPedido} · ${fila.estado} · ₡${fila.total}|"></a>
+        </li>
+    </ul>
+
+    <section th:if="${pedido != null}">
+        <h2 th:text="|Detalle del pedido #${pedido.idPedido}|"></h2>
+        <ul>
+            <li th:each="detalle : ${pedido.detalles}"
+                th:text="|${detalle.cantidad} × ${detalle.postre.nombre} a ₡${detalle.precioHistorico}|">
+            </li>
+        </ul>
+        <dl>
+            <dt>Subtotal (₡)</dt><dd th:text="${pedido.subtotal}"></dd>
+            <dt>IVA (₡)</dt><dd th:text="${pedido.impuesto}"></dd>
+            <dt>Envío (₡)</dt><dd th:text="${pedido.envio}"></dd>
+            <dt>Total (₡)</dt><dd th:text="${pedido.total}"></dd>
+        </dl>
+    </section>
+</main>
+
+<footer th:replace="~{general/fragmentos :: pie}"></footer>
+</body>
+</html>

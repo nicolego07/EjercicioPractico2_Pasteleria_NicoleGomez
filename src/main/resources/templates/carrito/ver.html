@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{general/fragmentos :: cabecera('Mi carrito | Dulce Antojo')}"></head>
+<body>
+<header th:replace="~{general/fragmentos :: encabezado}"></header>
+
+<main>
+    class="container py-4"  
+    <h1>Mi carrito</h1>
+
+    <p th:if="${mensaje}" th:text="${mensaje}"></p>
+    <p role="alert" th:if="${error}" th:text="${error}"></p>
+    <p th:if="${#lists.isEmpty(resumen.lineas())}">Tu carrito está vacío.</p>
+
+    <table th:unless="${#lists.isEmpty(resumen.lineas())}">
+        <thead>
+            <tr>
+                <th scope="col">Postre</th>
+                <th scope="col">Precio unitario (₡)</th>
+                <th scope="col">Cantidad</th>
+                <th scope="col">Importe (₡)</th>
+                <th scope="col">Acciones</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr th:each="linea : ${resumen.lineas()}">
+                <td th:text="${linea.nombre()}"></td>
+                <td th:text="${linea.precio()}"></td>
+                <td>
+                    <form th:action="@{/carrito/cantidad/{id}(id=${linea.idPostre()})}"
+                          method="post">
+                        <label th:for="|cantidad-${linea.idPostre()}|">Cantidad</label>
+                        <input th:id="|cantidad-${linea.idPostre()}|" type="number"
+                               name="cantidad" min="1" step="1"
+                               th:value="${linea.cantidad()}" required>
+                        <button type="submit">Actualizar</button>
+                    </form>
+                </td>
+                <td th:text="${linea.importe()}"></td>
+                <td>
+                    <form th:action="@{/carrito/eliminar/{id}(id=${linea.idPostre()})}"
+                          method="post">
+                        <button type="submit">Quitar</button>
+                    </form>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+
+    <dl th:unless="${#lists.isEmpty(resumen.lineas())}">
+        <dt>Subtotal (₡)</dt><dd th:text="${resumen.subtotal()}"></dd>
+        <dt>IVA (₡)</dt><dd th:text="${resumen.impuesto()}"></dd>
+        <dt>Envío (₡)</dt><dd th:text="${resumen.envio()}"></dd>
+        <dt>Total (₡)</dt><dd th:text="${resumen.total()}"></dd>
+    </dl>
+    
+    <form th:unless="${#lists.isEmpty(resumen.lineas())}"
+      th:action="@{/carrito/confirmar}" method="post">
+    <button type="submit">Confirmar pedido</button>
+</form>
+
+    <a th:href="@{/postres/catalogo}">Volver al catálogo</a>
+</main>
+
+<footer th:replace="~{general/fragmentos :: pie}"></footer>
+</body>
+</html>

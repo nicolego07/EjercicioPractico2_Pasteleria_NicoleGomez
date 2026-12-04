@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{general/fragmentos :: cabecera( Crear cuenta | Dulce Antojo)}"></head>
+<body>
+<header th:replace="~{general/fragmentos :: encabezado}"></header>
+
+<main>
+    <h1>Crear cuenta</h1>
+
+    <form th:action="@{/registro}" th:object="${registro}" method="post">
+        <ul role="alert" th:if="${#fields.hasErrors('*')}">
+            <li th:each="error : ${#fields.errors('*')}" th:text="${error}"></li>
+        </ul>
+
+        <p>
+            <label for="username">Usuario</label>
+            <input th:field="*{username}" maxlength="30" autocomplete="username" required>
+        </p>
+        <p>
+            <label for="nombre">Nombre</label>
+            <input th:field="*{nombre}" maxlength="40" autocomplete="given-name" required>
+        </p>
+        <p>
+            <label for="apellidos">Apellidos</label>
+            <input th:field="*{apellidos}" maxlength="60" autocomplete="family-name" required>
+        </p>
+        <p>
+            <label for="correo">Correo</label>
+            <input th:field="*{correo}" type="email" maxlength="75" autocomplete="email" required>
+        </p>
+        <p>
+            <label for="password">Contraseña</label>
+            <input id="password" name="password" type="password"
+                   minlength="8" maxlength="64" autocomplete="new-password" required>
+        </p>
+
+        <button type="submit">Crear cuenta</button>
+    </form>
+
+    <a th:href="@{/login}">Ya tengo cuenta</a>
+</main>
+
+<footer th:replace="~{general/fragmentos :: pie}"></footer>
+</body>
+</html>

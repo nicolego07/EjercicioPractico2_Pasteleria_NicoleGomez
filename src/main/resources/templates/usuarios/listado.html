@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{general/fragmentos :: cabecera('	Administrar usuarios | Dulce Antojo')}"></head>
+<body>
+<header th:replace="~{general/fragmentos :: encabezado}"></header>
+
+<main class="container py-4">
+    <h1>Administrar usuarios</h1>
+    <p class="alert alert-success" th:if="${mensaje}" th:text="${mensaje}"></p>
+    <p class="alert alert-danger" th:if="${error}" th:text="${error}"></p>
+
+    <div class="table-responsive">
+        <table class="table align-middle">
+            <thead>
+                <tr>
+                    <th scope="col">Usuario</th>
+                    <th scope="col">Nombre</th>
+                    <th scope="col">Correo</th>
+                    <th scope="col">Roles</th>
+                    <th scope="col">Estado</th>
+                    <th scope="col">Acciones</th>
+                </tr>
+            </thead>
+<tbody>
+    <tr th:each="usuario : ${usuarios}">
+        <td th:text="${usuario.username}"></td>
+        <td th:text="|${usuario.nombre} ${usuario.apellidos}|"></td>
+        <td th:text="${usuario.correo}"></td>
+        <td>
+            <span th:each="rol : ${usuario.roles}"
+                  class="badge text-bg-secondary me-1"
+                  th:text="${rol.nombre}"></span>
+        </td>
+        <td th:text="${usuario.activo} ? 'Activo' : 'Inactivo'"></td>
+        <td>
+            <a class="btn btn-sm btn-outline-primary"
+               th:href="@{/usuarios/editar/{id}(id=${usuario.idUsuario})}">Editar</a>
+            <button class="btn btn-sm btn-outline-danger" type="button"
+        data-bs-toggle="modal"
+        th:attr="data-bs-target=|#eliminar-usuario-${usuario.idUsuario}|">
+    Eliminar
+</button>
+        </td>
+    </tr>
+</tbody>
+        </table>
+    </div>
+    
+    <div th:each="usuario : ${usuarios}" class="modal fade"
+     th:id="|eliminar-usuario-${usuario.idUsuario}|" tabindex="-1"
+     th:attr="aria-labelledby=|titulo-eliminar-${usuario.idUsuario}|">
+    <div class="modal-dialog">
+        <form class="modal-content" method="post"
+              th:action="@{/usuarios/eliminar/{id}(id=${usuario.idUsuario})}">
+            <div class="modal-header">
+                <h2 class="modal-title fs-5" th:id="|titulo-eliminar-${usuario.idUsuario}|">
+                    Eliminar usuario
+                </h2>
+            </div>
+            <div class="modal-body">
+                ¿Querés eliminar la cuenta <strong th:text="${usuario.username}"></strong>?
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" type="button"
+                        data-bs-dismiss="modal">Cancelar</button>
+                <button class="btn btn-danger" type="submit">Eliminar</button>
+            </div>
+        </form>
+    </div>
+</div>
+</main>
+
+<footer th:replace="~{general/fragmentos :: pie}"></footer>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

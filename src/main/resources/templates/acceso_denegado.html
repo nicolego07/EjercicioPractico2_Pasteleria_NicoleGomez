@@ -1,0 +1,11 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{general/fragmentos :: cabecera( Acceso Denegado| Dulce Antojo)}"></head>
+<footer th:replace="~{general/fragmentos :: pie}"></footer>
+<body>
+    <header th:replace="~{general/fragmentos :: encabezado}"></header>
+    <h1>Acceso denegado</h1>
+    <p>Tu cuenta no tiene permiso para abrir esta página.</p>
+    <a th:href="@{/postres/catalogo}">Volver al catálogo</a>
+</body>
+</html>

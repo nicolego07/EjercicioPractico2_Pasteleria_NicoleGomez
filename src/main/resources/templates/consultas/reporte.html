@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{general/fragmentos :: cabecera('Reporte de ventas | Dulce Antojo')}"></head>
+<footer th:replace="~{general/fragmentos :: pie}"></footer>
+<body>
+    <header th:replace="~{general/fragmentos :: encabezado}"></header>
+    <h1>Reporte de ventas por postre</h1>
+
+    <form th:action="@{/consultas/reporte}" method="get">
+        <button type="submit" name="generar" value="true">Generar reporte</button>
+    </form>
+
+    <div th:if="${ventas != null}">
+        <p th:if="${#lists.isEmpty(ventas)}">Todavía no hay ventas registradas.</p>
+
+        <table th:unless="${#lists.isEmpty(ventas)}">
+            <thead>
+                <tr>
+                    <th scope="col">Postre</th>
+                    <th scope="col">Unidades vendidas</th>
+                    <th scope="col">Monto total (₡)</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr th:each="venta : ${ventas}">
+                    <td th:text="${venta.nombre}"></td>
+                    <td th:text="${venta.unidadesVendidas}"></td>
+                    <td th:text="${venta.montoTotal}"></td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</body>
+</html>

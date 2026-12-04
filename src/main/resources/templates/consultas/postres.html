@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{general/fragmentos :: cabecera('Consultar postres | Dulce Antojo')}"></head>
+
+<h2>Postres con existencias por rango de precio</h2>
+
+<form th:action="@{/consultas/postres}" method="get">
+    <label for="minimo">Precio mínimo (₡)</label>
+    <input id="minimo" name="minimo" type="number" min="0" step="0.01"
+           th:value="${minimo}" required>
+
+    <label for="maximo">Precio máximo (₡)</label>
+    <input id="maximo" name="maximo" type="number" min="0" step="0.01"
+           th:value="${maximo}" required>
+
+    <button type="submit">Buscar por precio</button>
+</form>
+
+<p th:if="${errorPrecio != null}" th:text="${errorPrecio}"></p>
+
+<div th:if="${resultadosPrecio != null}">
+    <p th:if="${#lists.isEmpty(resultadosPrecio)}">
+        No hay postres con existencias en ese rango.
+    </p>
+
+    <table th:unless="${#lists.isEmpty(resultadosPrecio)}">
+        <thead>
+            <tr>
+                <th scope="col">Postre</th>
+                <th scope="col">Precio (₡)</th>
+                <th scope="col">Existencias</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr th:each="postre : ${resultadosPrecio}">
+                <td th:text="${postre.nombre}"></td>
+                <td th:text="${postre.precio}"></td>
+                <td th:text="${postre.existencias}"></td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+<footer th:replace="~{general/fragmentos :: pie}"></footer>
+
+<body>
+    <header th:replace="~{general/fragmentos :: encabezado}"></header>
+    <h1>Consultas de postres</h1>
+    <h2>Postres activos por categoría</h2>
+
+    <form th:action="@{/consultas/postres}" method="get">
+        <label for="idCategoria">Categoría</label>
+        <select id="idCategoria" name="idCategoria" required>
+            <option value="" th:selected="${idCategoria == null}">
+                Seleccioná una categoría
+            </option>
+            <option th:each="categoria : ${categorias}"
+                    th:value="${categoria.idCategoria}"
+                    th:text="${categoria.nombre}"
+                    th:selected="${categoria.idCategoria == idCategoria}">
+            </option>
+        </select>
+        <button type="submit">Consultar</button>
+    </form>
+
+    <div th:if="${resultados != null}">
+        <p th:if="${#lists.isEmpty(resultados)}">No hay postres activos en esta categoría.</p>
+
+        <ul th:unless="${#lists.isEmpty(resultados)}">
+            <li th:each="postre : ${resultados}" th:text="${postre.nombre}"></li>
+        </ul>
+    </div>
+</body>
+</html>

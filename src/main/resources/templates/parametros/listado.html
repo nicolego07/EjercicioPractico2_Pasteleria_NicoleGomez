@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{general/fragmentos :: cabecera('Parámetros | Dulce Antojo')}"></head>
+<body>
+<header th:replace="~{general/fragmentos :: encabezado}"></header>
+
+<main class="container py-4">
+    <h1>Parámetros del negocio</h1>
+    <p class="alert alert-success" th:if="${mensaje}" th:text="${mensaje}"></p>
+    <p class="alert alert-danger" th:if="${error}" th:text="${error}"></p>
+
+    <h2 class="h4" th:text="${parametro.idParametro == null}
+            ? 'Nuevo parámetro' : 'Editar parámetro'"></h2>
+
+    <form th:action="@{/parametros/guardar}" th:object="${parametro}"
+          method="post" class="mb-4">
+        <input type="hidden" th:field="*{idParametro}">
+
+        <label class="form-label" for="clave">Clave</label>
+        <input class="form-control mb-2" type="text" th:field="*{clave}"
+               maxlength="40" required
+               th:readonly="${parametro.clave == 'IVA_PORCENTAJE'
+                             or parametro.clave == 'COSTO_ENVIO'}">
+
+        <label class="form-label" for="valor">Valor</label>
+        <input class="form-control mb-2" type="text" th:field="*{valor}"
+               maxlength="60" required>
+
+        <label class="form-label" for="descripcion">Descripción</label>
+        <textarea class="form-control mb-3" th:field="*{descripcion}"
+                  maxlength="120"></textarea>
+
+        <button class="btn btn-primary" type="submit">Guardar</button>
+        <a class="btn btn-outline-secondary" th:if="${parametro.idParametro != null}"
+           th:href="@{/parametros/listado}">Cancelar</a>
+    </form>
+
+    <div class="table-responsive">
+        <table class="table align-middle">
+            <thead>
+                <tr>
+                    <th scope="col">Clave</th>
+                    <th scope="col">Valor</th>
+                    <th scope="col">Descripción</th>
+                    <th scope="col">Acciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr th:each="fila : ${parametros}"
+                    th:with="esDelCarrito=${fila.clave == 'IVA_PORCENTAJE'
+                                          or fila.clave == 'COSTO_ENVIO'}">
+                    <td th:text="${fila.clave}"></td>
+                    <td th:text="${fila.valor}"></td>
+                    <td th:text="${fila.descripcion}"></td>
+                    <td>
+                        <a class="btn btn-sm btn-outline-primary"
+                           th:href="@{/parametros/listado(editar=${fila.idParametro})}">Editar</a>
+                        <button class="btn btn-sm btn-outline-danger" type="button"
+                                th:unless="${esDelCarrito}"
+                                data-bs-toggle="modal"
+                                th:attr="data-bs-target=|#eliminar-parametro-${fila.idParametro}|">
+                            Eliminar
+                        </button>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <th:block th:each="fila : ${parametros}">
+        <div class="modal fade" tabindex="-1"
+             th:unless="${fila.clave == 'IVA_PORCENTAJE' or fila.clave == 'COSTO_ENVIO'}"
+             th:id="|eliminar-parametro-${fila.idParametro}|"
+             th:attr="aria-labelledby=|titulo-parametro-${fila.idParametro}|">
+            <div class="modal-dialog">
+                <form class="modal-content" method="post"
+                      th:action="@{/parametros/eliminar/{id}(id=${fila.idParametro})}">
+                    <div class="modal-header">
+                        <h2 class="modal-title fs-5" th:id="|titulo-parametro-${fila.idParametro}|">
+                            Eliminar parámetro
+                        </h2>
+                    </div>
+                    <div class="modal-body">
+                        ¿Querés eliminar <strong th:text="${fila.clave}"></strong>?
+                    </div>
+                    <div class="modal-footer">
+                        <button class="btn btn-secondary" type="button"
+                                data-bs-dismiss="modal">Cancelar</button>
+                        <button class="btn btn-danger" type="submit">Eliminar</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </th:block>
+</main>
+
+<footer th:replace="~{general/fragmentos :: pie}"></footer>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
